@@ -84,4 +84,4 @@ The `.venv` and `certs` directories are generated locally and must not be commit
 
 ## Credits
 
-Created by [Mahim Aktar](https://github.com/mrmahimaktar).
+Created by [Mahim Aktar](https://github.com/mrmahimaktar) · [Instagram](https://www.instagram.com/mahim.aktar)
