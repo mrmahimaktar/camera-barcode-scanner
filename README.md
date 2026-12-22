@@ -2,7 +2,7 @@
 
 Turn an Android phone camera into a wireless barcode scanner for a Windows PC. Scan a barcode in the mobile browser and type it into the currently focused PC application over your local Wi-Fi. No external scanner, ESP board or paid service is required.
 
-Created by [Mahim Aktar](https://github.com/mrmahimaktar).
+Created by [Mahim Aktar](https://github.com/mrmahimaktar) · [Instagram](https://www.instagram.com/mahim.aktar)
 
 ## Features
 
