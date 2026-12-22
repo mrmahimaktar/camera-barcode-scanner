@@ -1,245 +1,87 @@
-# Camera Barcode Scanner
+# Camera Barcode Scanner for Windows
 
-Turn your Android smartphone camera into a wireless barcode scanner for your Windows PC.
+Turn an Android phone camera into a wireless barcode scanner for a Windows PC. Scan a barcode in the mobile browser and type it into the currently focused PC application over your local Wi-Fi. No external scanner, ESP board or paid service is required.
 
-Scan barcodes using your phone camera and automatically send the scanned data to any active application on your computer through Wi-Fi.
-
-No external barcode scanner, additional hardware, or paid subscription is required.
+Created by [Mahim Aktar](https://github.com/mrmahimaktar).
 
 ## Features
 
-- Wireless barcode scanning
-- Android camera support
-- Windows 10 support
-- Real-time barcode data transfer
-- Automatic keyboard input
-- Continuous barcode scanning
-- Optional automatic Enter key
-- Scan sound notification
-- Camera flashlight support
-- Recent scan history
-- Secure local HTTPS connection
-- PIN-based device pairing
-- Automatic dependency installation
-- No internet required after installation
-- Free and open-source
+- Rear-camera scanning using the browser BarcodeDetector API
+- Continuous scanning, with repeat suppression until the barcode leaves the view
+- Automatic typing into the focused Windows application, optional Enter key
+- Scan sound, torch when supported, recent scans and scan count
+- Local HTTPS and a temporary six-digit pairing PIN
+- No internet required for normal use after installation
 
-## Supported Applications
+## Requirements
 
-The scanner can type barcode data into any application that accepts keyboard input, including:
+- Windows 10 PC with Python 3.11 (64-bit recommended)
+- Android phone with a rear camera and a compatible browser (Chrome with BarcodeDetector support)
+- Phone and PC on the same trusted local network, with device-to-device access enabled
+- Internet for initial Python and dependency installation
 
-- Microsoft Excel
-- Notepad
-- Google Sheets
-- Web browsers
-- Inventory management software
-- Billing software
-- POS applications
-- Database entry software
+Browser support varies. BarcodeDetector is not available on every Android device. Small or damaged barcodes depend on camera focus, lighting and supported formats. The PC typing implementation supports printable ASCII barcodes up to 256 characters. This is not a hardware USB keyboard; the PC program must be running in the signed-in desktop session.
 
-## System Requirements
+## Installation
 
-### Computer
+### 1. Install Python
 
-- Windows 10
-- Python 3.11 (64-bit recommended)
-- Wi-Fi or Ethernet connection
+1. Visit https://www.python.org/downloads/windows/ and download the Windows installer for Python 3.11 (64-bit for a 64-bit PC).
+2. Run the installer. Check **Add Python to PATH** before selecting **Install Now**. Keep pip and the Python launcher enabled if offered.
+3. Close and reopen any old Command Prompt windows after installation.
 
-### Smartphone
+### 2. Download the project
 
-- Android smartphone
-- Rear camera
-- Compatible Google Chrome browser with BarcodeDetector support
-- Connected to the same local network as the computer
+On the GitHub repository page, click **Code > Download ZIP**. Extract the ZIP to a folder such as `C:\CameraBarcode`. Do not run files from inside the ZIP. Open the extracted folder containing `install.bat`.
 
-## Installation Guide
+### 3. Install dependencies
 
-### Step 1: Install Python
+Double-click `install.bat`. It creates a local `.venv` and automatically downloads Flask, PyAutoGUI, cryptography and their dependencies using pip. No manual CMD commands are required. Wait for **Installation complete**. If it fails, check the error in the window, internet access and Python installation. Run the installer again after fixing the problem.
 
-Download Python from the official website:
+### 4. Start the server
 
-https://www.python.org/downloads/windows/
+Double-click `start.bat`. Keep the console window open. It displays a phone HTTPS URL and a six-digit pairing PIN. The URL and PIN may change after a restart. If Windows Firewall asks, allow Python only on a trusted **Private** network. Do not expose the port to the internet.
 
-During installation, make sure to select:
+### 5. Trust the local HTTPS certificate on Android
 
-- Add Python to PATH
-- Install pip
+The browser camera API requires a secure context. The first launch creates a local certificate authority in the `certs` folder. This is a local CA, not a public certificate. Installing a CA changes device trust; do this only on your own trusted phone and PC. Some devices or managed phones may not allow it.
 
-### Step 2: Download the Project
+1. Copy **only** `certs/camera-ca.cer` to your phone using USB or another trusted transfer method. Never copy or share `ca-key.pem` or `server-key.pem`.
+2. On Android, open Settings and look for Security > Encryption & credentials > Install a certificate > CA certificate. Names vary by device. Select `camera-ca.cer` and confirm the system prompts.
+3. If your phone blocks user CA certificates, this method may not work on that device. Do not bypass certificate warnings. Remove the installed CA in Android credential settings when no longer needed.
 
-1. Click the green Code button on GitHub.
-2. Select Download ZIP.
-3. Extract the downloaded ZIP file.
-4. Open the extracted CameraBarcode folder.
+### 6. Connect and scan
 
-### Step 3: Install Dependencies
-
-Double-click:
-
-`install.bat`
-
-The installer will automatically:
-
-- Create a Python virtual environment.
-- Install Flask.
-- Install PyAutoGUI.
-- Install Cryptography.
-- Install all required dependencies.
-
-Wait until the installation is complete.
-
-An internet connection is required for the initial installation.
-
-### Step 4: Start the Server
-
-Double-click:
-
-`start.bat`
-
-A command window will appear displaying:
-
-- Phone Connection URL
-- Pairing PIN
-
-Keep this window open while using the scanner.
-
-If Windows Firewall asks for permission, allow Python on your trusted private network only.
-
-### Step 5: Install the Local CA Certificate
-
-The application uses HTTPS to access the smartphone camera.
-
-After starting the server for the first time:
-
-1. Open the `certs` folder.
-2. Copy only `camera-ca.cer` to your Android phone.
-3. Open Android Settings.
-4. Navigate to Security or Encryption & Credentials.
-5. Select Install a Certificate.
-6. Select CA Certificate.
-7. Install the certificate.
-
-The exact settings may vary depending on your Android device.
-
-Only install this certificate on devices you trust. Some Android devices may restrict user-installed CA certificates.
-
-Never share the private key files.
-
-### Step 6: Connect Your Phone
-
-1. Connect your phone and computer to the same Wi-Fi network.
-2. Open Google Chrome on your phone.
-3. Enter the HTTPS URL displayed in the server window.
-4. Enter the six-digit pairing PIN.
-5. Tap Connect.
-6. Tap Start Camera.
-7. Allow camera permission.
-
-## How to Use
-
-1. Start the server using `start.bat`.
-2. Connect your Android phone.
-3. Open your desired application on the computer.
-4. Click the input field where you want the barcode data.
-5. Start the camera scanner on your phone.
-6. Place the barcode inside the scanning area.
-7. The scanned barcode will automatically appear in the selected input field.
-
-### Automatic Enter Key
-
-Enable the Press Enter option if your application requires an Enter key after each scan.
-
-### Continuous Scanning
-
-You can scan multiple barcodes continuously.
-
-Move the barcode away from the camera before scanning the same barcode again.
-
-### Stop the Scanner
-
-- Tap Stop on your phone.
-- Press Ctrl+C in the server window to stop the server.
+1. Connect the phone and PC to the same trusted Wi-Fi/router. Open the HTTPS URL printed in the console in Chrome. If the URL is wrong, check the PC's Wi-Fi IPv4 address with `ipconfig`; VPNs or multiple adapters can affect address selection.
+2. Enter the six-digit PIN and tap **Connect**. Tap **Start Camera** and grant camera permission.
+3. On the PC, click the desired input field in Notepad, Excel, a browser or your billing software. Keep that field focused while scanning.
+4. Place a barcode inside the green guide. The app types it into the focused PC field. Toggle **Press Enter** if needed. Move the barcode out of view before scanning it again.
+5. Press **Stop** to stop the camera. Close the console or press Ctrl+C to stop the server.
 
 ## Troubleshooting
 
-### Phone Cannot Connect
+- **Camera permission or HTTPS error:** verify the printed HTTPS URL and the local CA installation. If the PC IP changes, use the new URL. A new CA is generated if the `certs` folder is deleted; reinstall its certificate if that happens.
+- **BarcodeDetector unavailable:** update Chrome and check device compatibility. Browser support is not universal.
+- **Phone cannot connect:** check the same network, private firewall permission, guest Wi-Fi isolation, VPN and the printed IP. Do not open the server to the public internet.
+- **Nothing types:** ensure the target field has focus and the PC is unlocked. Some elevated applications may reject input from a normal process. Check the console and test with Notepad first.
+- **Poor scanning:** clean the lens, improve lighting, hold steady, adjust distance and try the torch. Supported formats depend on the browser.
+- **Duplicate scans:** move the barcode out of view before presenting it again. Check the PC field before retrying a failed transfer.
 
-- Make sure both devices are connected to the same network.
-- Check Windows Firewall permissions.
-- Verify the displayed IP address.
-- Avoid guest Wi-Fi networks with device isolation.
-
-### Camera Is Not Working
-
-- Check browser camera permissions.
-- Verify that the local CA certificate is installed.
-- Update Google Chrome.
-- Check whether the browser supports BarcodeDetector.
-
-### Barcode Is Not Scanning
-
-- Improve the lighting.
-- Clean the camera lens.
-- Hold the phone steady.
-- Adjust the distance between the camera and barcode.
-
-### Barcode Is Not Typing on the Computer
-
-- Make sure the server is running.
-- Click the desired input field on the computer.
-- Test the scanner using Notepad.
-- Make sure the computer is unlocked.
-
-### Installation Failed
-
-- Check your internet connection.
-- Verify that Python is installed.
-- Make sure Python was added to PATH.
-- Run `install.bat` again.
-
-## Project Structure
+## Project structure
 
 ```text
 CameraBarcode/
-├── templates/
-│   └── index.html
-├── server.py
-├── install.bat
-├── start.bat
-├── requirements.txt
-├── .gitignore
-└── README.md
+├── server.py             # Local HTTPS server and PC keyboard input
+├── templates/index.html  # Mobile camera scanner interface
+├── install.bat           # One-click dependency installation
+├── start.bat             # Start the local server
+├── requirements.txt      # Python dependencies
+├── .gitignore            # Excludes local environments and certificates
+└── README.md             # Setup and usage guide
 ```
 
-## Privacy and Local Usage
+The `.venv` and `certs` directories are generated locally and must not be committed or shared. Use this tool only on a trusted local network. The PIN is generated on each server start; anyone with access and the PIN can send input to the focused PC window. The Flask development server is intended for local use, not public deployment.
 
-The scanner operates over your local network.
+## Credits
 
-Barcode data is sent directly from your smartphone to your computer.
-
-No cloud server or external barcode database is required.
-
-Use this application only on a trusted local network.
-
-Do not expose the server to the public internet.
-
-## Important Notes
-
-- Browser compatibility may vary.
-- BarcodeDetector support is required.
-- The server must remain running during scanning.
-- The pairing PIN changes when the server restarts.
-- Printable ASCII barcode data up to 256 characters is supported.
-- Do not upload the generated `certs` or `.venv` folders to GitHub.
-
-## Developer
-
-Created by **Mahim Aktar**
-
-GitHub: https://github.com/mrmahimaktar
-
-## Contributions
-
-Suggestions, improvements, and bug reports are welcome.
-
-If you find this project useful, please consider giving it a star.
+Created by [Mahim Aktar](https://github.com/mrmahimaktar).
